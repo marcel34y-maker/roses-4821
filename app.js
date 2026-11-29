@@ -68,6 +68,7 @@ const SPECIAL_STYLES = [
   { name: "Harvest", mix: { burgundy: 0.28, orange: 0.26, peach: 0.14, tigerlily: 0.2, goldlily: 0.12 }, count: [17, 19], wrap: 0, ribbon: "#9a3b1b", autumn: true, filler: false },
   { name: "Velvet", mix: { red: 0.4, burgundy: 0.28, lily: 0.2, gardenia: 0.12 }, count: [17, 19], vase: "ceramic", buds: 4 },
   { name: "Tulip Garden", mix: { tulippink: 0.26, tulippurple: 0.2, tulipcoral: 0.16, tulipwhite: 0.16, white: 0.22 }, count: [18, 20], vase: "ribbed" },
+  { name: "Sunday Morning", mix: { lavender: 0.26, tulipyellow: 0.2, tulippink: 0.14, gardenia: 0.2, white: 0.2 }, count: [17, 19], vase: "ceramic" },
   { name: "Lilies & Roses", mix: { lily: 0.55, pink: 0.22, white: 0.15, red: 0.08 }, count: [14, 16], vase: true, buds: 8 },
 ];
 
