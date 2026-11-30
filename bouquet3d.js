@@ -24,6 +24,9 @@ export const ROSE_COLORS = {
   burgundy: { petal: "#4e0614", sheen: "#8a2a3c" },
   orange:   { petal: "#e8631a", sheen: "#ffb07a" },
   tulippink:   { petal: "#f27aa2" },
+  hydrangeapink:   { petal: "#f4b3cc" },
+  hydrangeapurple: { petal: "#b99be0" },
+  hydrangeablue:   { petal: "#9db4ea" },
   tulippurple: { petal: "#9a5cc4" },
   tulipwhite:  { petal: "#fbf6ee" },
   tulipcoral:  { petal: "#f47c5c" },
@@ -39,7 +42,10 @@ const LILY_TINTS = {
 const isLilyKind = (c) => c in LILY_TINTS;
 const TULIP_COLORS = { tulippink: "#f27aa2", tulippurple: "#9a5cc4", tulipwhite: "#fbf6ee", tulipcoral: "#f47c5c", tulipyellow: "#f6cd45" };
 const isTulip = (c) => c in TULIP_COLORS;
-const NOT_ROSES = ["sunflower", "gardenia", ...Object.keys(LILY_TINTS), ...Object.keys(TULIP_COLORS)];
+const HYDRANGEA_COLORS = { hydrangeapink: ["#f4b3cc", "#eea0bf", "#f8c8d9", "#e9b2d6"], hydrangeapurple: ["#b99be0", "#a98ad6", "#c9b0ea", "#9f8fd8"], hydrangeablue: ["#9db4ea", "#8aa4e2", "#b4c6f0", "#a29be0"] };
+const isHydrangea = (c) => c in HYDRANGEA_COLORS;
+const FLORETS = 64;
+const NOT_ROSES = ["sunflower", "gardenia", ...Object.keys(LILY_TINTS), ...Object.keys(TULIP_COLORS), ...Object.keys(HYDRANGEA_COLORS)];
 const isRose = (c) => !NOT_ROSES.includes(c);
 const GARDENIA_RINGS = [
   { n: 6, tilt: 1.4,  s: 1.0,  off: 0 },
@@ -296,6 +302,29 @@ function tulipPetalGeometry() {
   return g;
 }
 
+// One little hydrangea floret: four rounded petals around a tiny center, facing +Y.
+function floretGeometry() {
+  const parts = [];
+  const paint = (geo, v) => {
+    geo.deleteAttribute("uv");
+    const n = geo.attributes.position.count, arr = new Float32Array(n * 3).fill(v);
+    geo.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+    return geo;
+  };
+  for (let i = 0; i < 4; i++) {
+    const p = new THREE.CircleGeometry(1, 12);
+    p.scale(0.36, 0.5, 1);
+    p.translate(0, 0.46, 0);
+    p.rotateX(-Math.PI / 2 + 0.22);          // lie flat, tipped up a little
+    p.rotateY((i * Math.PI) / 2 + 0.4);
+    parts.push(paint(p, 1));
+  }
+  const c = new THREE.SphereGeometry(0.1, 6, 4);
+  c.translate(0, 0.06, 0);
+  parts.push(paint(c, 0.78));
+  return mergeGeometries(parts);
+}
+
 // Silver-dollar eucalyptus: a round, slightly cupped leaf.
 function roundLeafGeometry() {
   const g = leafGeometry(0.42, 0.24, 0.05, 0.05);
@@ -333,6 +362,7 @@ const SHARED = {
   willow: leafGeometry(1.25, 0.12, 0.05, 0.3),
   gardeniaPetal: gardeniaPetalGeometry(),
   tulipPetal: tulipPetalGeometry(),
+  floret: floretGeometry(),
   drop: new THREE.SphereGeometry(1, 10, 8),
   spark: new THREE.OctahedronGeometry(1, 0),
   glossy: leafGeometry(0.85, 0.3, 0.14, 0.1),
@@ -457,7 +487,7 @@ export class Bouquet3D {
       const ring = Math.sqrt(1 - z * z);
       const phi = startPhi + k * GOLDEN;
       const dir = new THREE.Vector3(ring * Math.cos(phi), z, ring * Math.sin(phi));
-      const pos = center.clone().addScaledVector(dir, R + lerp(-0.12, 0.12, r()) + (vase ? (isLilyKind(ro.color) || ro.color === "gardenia" ? 0.35 : isTulip(ro.color) ? 0.2 : -0.1) : 0));
+      const pos = center.clone().addScaledVector(dir, R + lerp(-0.12, 0.12, r()) + (vase ? (isLilyKind(ro.color) || ro.color === "gardenia" ? 0.35 : isTulip(ro.color) ? 0.2 : isHydrangea(ro.color) ? 0.3 : -0.1) : 0));
       pos.y = center.y + (pos.y - center.y) * stretchY;
       pos.x += lerp(-0.08, 0.08, r()); pos.z += lerp(-0.08, 0.08, r());
       const axis = pos.clone().sub(conv).normalize().lerp(dir, 0.6).normalize();
@@ -465,7 +495,7 @@ export class Bouquet3D {
         .multiply(new THREE.Quaternion().setFromAxisAngle(up, r() * Math.PI * 2));
       return {
         color: ro.color, pos, axis, q,
-        scale: lerp(0.47, 0.55, r()) * (ro.color === "sunflower" ? 1.3 : isLilyKind(ro.color) ? 1.75 : ro.color === "gardenia" ? 1.95 : isTulip(ro.color) ? 1.3 : (plan.vase && !plan.roses.some((x) => isLilyKind(x.color)) ? 1.18 : 1)),
+        scale: lerp(0.47, 0.55, r()) * (ro.color === "sunflower" ? 1.3 : isLilyKind(ro.color) ? 1.75 : ro.color === "gardenia" ? 1.95 : isTulip(ro.color) ? 1.3 : isHydrangea(ro.color) ? 1.7 : (plan.vase && !plan.roses.some((x) => isLilyKind(x.color)) ? 1.18 : 1)),
         tint: lerp(0, 1, r()),
         phase: r() * Math.PI * 2,
         delay: animate ? 0.25 + k * 0.07 + r() * 0.15 : -10,
@@ -532,6 +562,30 @@ export class Bouquet3D {
     }
 
     /* gardenias (only built when the bouquet has some) */
+    this.hyd = null;
+    if (this.roses.some((ro) => isHydrangea(ro.color))) {
+      const florets = new THREE.InstancedMesh(SHARED.floret, new THREE.MeshPhysicalMaterial({
+        vertexColors: true, side: THREE.DoubleSide, roughness: 0.5, sheen: 0.4, sheenColor: new THREE.Color("#ffffff"),
+      }), n * FLORETS);
+      florets.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      florets.frustumCulled = false;
+      g.add(florets);
+      // where each floret sits on the dome of the flower head
+      const spots = [];
+      const capCos = Math.cos(THREE.MathUtils.degToRad(105));
+      for (let j = 0; j < FLORETS; j++) {
+        const z = 1 - ((j + 0.5) / FLORETS) * (1 - capCos);
+        const rr = Math.sqrt(1 - z * z), phi = j * GOLDEN;
+        const nrm = new THREE.Vector3(rr * Math.cos(phi), z, rr * Math.sin(phi));
+        spots.push({ nrm, q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), nrm).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), r() * 6)), s: lerp(0.24, 0.31, r()) });
+      }
+      this.roses.forEach((ro, k) => {
+        const pal = HYDRANGEA_COLORS[ro.color];
+        for (let j = 0; j < FLORETS; j++) florets.setColorAt(k * FLORETS + j, tint.set(pal ? pal[(j * 7 + k) % pal.length] : "#ffffff").multiplyScalar(lerp(0.9, 1.05, r())));
+      });
+      this.hyd = { florets, spots };
+    }
+
     this.tulip = null;
     if (this.roses.some((ro) => isTulip(ro.color))) {
       const petals = new THREE.InstancedMesh(SHARED.tulipPetal, new THREE.MeshPhysicalMaterial({
@@ -782,6 +836,7 @@ export class Bouquet3D {
   addVase(g, type) {
     if (type === "ceramic") return this.addCeramicVase(g);
     if (type === "ribbed") return this.addRibbedVase(g);
+    if (type === "bubble") return this.addBubbleVase(g);
     const glass = (opacity, color = "#eef7f6") => new THREE.MeshPhysicalMaterial({
       color, transparent: true, opacity, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05,
       side: THREE.DoubleSide, depthWrite: false,
@@ -808,6 +863,37 @@ export class Bouquet3D {
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.y = -2.72;
     g.add(shadow);
+  }
+
+  // round "bubble" glass vase with a soft pink tint and a little lip
+  addBubbleVase(g) {
+    const R = 1.18, cy = -1.45;
+    const pts = [new THREE.Vector2(0, cy - R + 0.06), new THREE.Vector2(0.42, cy - R + 0.06)];
+    for (let i = 0; i <= 40; i++) {
+      const a = lerp(-1.2, 1.05, i / 40);
+      pts.push(new THREE.Vector2(R * Math.cos(a), cy + R * Math.sin(a)));
+    }
+    pts.push(new THREE.Vector2(0.6, -0.3), new THREE.Vector2(0.66, -0.2), new THREE.Vector2(0.7, -0.16));
+    const glass = (opacity, color) => new THREE.MeshPhysicalMaterial({
+      color, transparent: true, opacity, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.04, side: THREE.DoubleSide, depthWrite: false,
+    });
+    const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 72), glass(0.24, "#f7dfe6"));
+    body.renderOrder = 3;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.028, 8, 64), glass(0.6, "#ffeef3"));
+    rim.rotation.x = Math.PI / 2; rim.position.y = -0.16; rim.renderOrder = 3;
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.48, 0.1, 48), glass(0.45, "#efd2db"));
+    base.position.y = cy - R + 0.06; base.renderOrder = 2;
+    const wpts = [new THREE.Vector2(0, cy - R + 0.12)];
+    for (let i = 0; i <= 20; i++) { const a = lerp(-1.25, -0.05, i / 20); wpts.push(new THREE.Vector2(R * 0.95 * Math.cos(a), cy + R * 0.95 * Math.sin(a))); }
+    const water = new THREE.Mesh(new THREE.LatheGeometry(wpts, 56), glass(0.16, "#e6f1f4"));
+    water.renderOrder = 1;
+    const surface = new THREE.Mesh(new THREE.CircleGeometry(R * 0.95 * Math.cos(-0.05), 56), glass(0.22, "#f1f8fa"));
+    surface.rotation.x = -Math.PI / 2; surface.position.y = cy + R * 0.95 * Math.sin(-0.05); surface.renderOrder = 1;
+    const shine = new THREE.Mesh(new THREE.RingGeometry(0.98, 1.05, 32, 1, 0.6, 0.9), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide }));
+    shine.position.set(0, cy, 0.25); shine.renderOrder = 4;
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.1, 40), new THREE.MeshBasicMaterial({ color: "#7a3a44", transparent: true, opacity: 0.09, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = cy - R + 0.01;
+    g.add(water, surface, base, body, rim, shine, shadow);
   }
 
   // tinted sea-glass vase with vertical ribs, flaring at the top
@@ -939,6 +1025,7 @@ export class Bouquet3D {
       if (this.lily) this.updateLily(k, isLily ? head : null, open, pop);
       if (this.gard) this.updateGardenia(k, ro.color === "gardenia" ? head : null, open, pop);
       if (this.tulip) this.updateTulip(k, isTulip(ro.color) ? head : null, open, pop);
+      if (this.hyd) this.updateHydrangea(k, isHydrangea(ro.color) ? head : null, open, pop);
       for (let i = 0; i < PETALS; i++) {
         if (!isRose(ro.color)) { this.petalMeshes[i].setMatrixAt(k, ZERO); continue; }
         const ti = i / (PETALS - 1);
@@ -956,7 +1043,7 @@ export class Bouquet3D {
         p.multiplyMatrices(ry, rx);
         p.setPosition(0, -0.05, 0);
         m.multiplyMatrices(head, p);
-        this.sepals.setMatrixAt(k * 5 + j, isLily || ro.color === "gardenia" || isTulip(ro.color) ? ZERO : m);
+        this.sepals.setMatrixAt(k * 5 + j, isLily || ro.color === "gardenia" || isTulip(ro.color) || isHydrangea(ro.color) ? ZERO : m);
       }
     });
     this.petalMeshes.forEach((mesh) => (mesh.instanceMatrix.needsUpdate = true));
@@ -965,6 +1052,20 @@ export class Bouquet3D {
     if (this.lily) ["outer", "inner", "stamens"].forEach((key) => (this.lily[key].instanceMatrix.needsUpdate = true));
     if (this.gard) ["petals", "leaves"].forEach((key) => (this.gard[key].instanceMatrix.needsUpdate = true));
     if (this.tulip) this.tulip.petals.instanceMatrix.needsUpdate = true;
+    if (this.hyd) this.hyd.florets.instanceMatrix.needsUpdate = true;
+  }
+
+  // a big round cluster of florets that pop open from the center outward
+  updateHydrangea(k, head, open, pop) {
+    const { florets, spots } = this.hyd;
+    if (!head) { for (let j = 0; j < FLORETS; j++) florets.setMatrixAt(k * FLORETS + j, ZERO); return; }
+    const m = new THREE.Matrix4(), p = new THREE.Matrix4(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+    spots.forEach((sp, j) => {
+      const local = clamp01(open * 1.6 - (j / FLORETS) * 0.6);      // center opens first
+      const s = sp.s * easeOutBack(local) * (1 + pop * 0.25);
+      p.compose(v.copy(sp.nrm).multiplyScalar(0.62 + pop * 0.08).add(new THREE.Vector3(0, 0.05, 0)), sp.q, sc.set(s, s, s));
+      florets.setMatrixAt(k * FLORETS + j, m.multiplyMatrices(head, p));
+    });
   }
 
   // six cupped petals: a closed egg that opens into a soft cup
@@ -1088,6 +1189,7 @@ export class Bouquet3D {
     if (this.lily) targets.push(this.lily.outer, this.lily.inner);
     if (this.gard) targets.push(this.gard.petals);
     if (this.tulip) targets.push(this.tulip.petals);
+    if (this.hyd) targets.push(this.hyd.florets);
     const hit = this.raycaster.intersectObjects(targets, false)[0];
     if (!hit || hit.instanceId == null) { if (this.pick) this.putBack(); return; }
     let id = hit.instanceId;
@@ -1095,6 +1197,7 @@ export class Bouquet3D {
     if (this.lily && (hit.object === this.lily.outer || hit.object === this.lily.inner)) id = Math.floor(id / 3);
     if (this.gard && hit.object === this.gard.petals) id = Math.floor(id / GARDENIA_PETALS);
     if (this.tulip && hit.object === this.tulip.petals) id = Math.floor(id / 6);
+    if (this.hyd && hit.object === this.hyd.florets) id = Math.floor(id / FLORETS);
     this.onInteract?.();
     if (this.pick && this.pick.k === id) { this.putBack(); return; }
     this.pickUp(id);
