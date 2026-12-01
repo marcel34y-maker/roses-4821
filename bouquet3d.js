@@ -487,7 +487,7 @@ export class Bouquet3D {
       const ring = Math.sqrt(1 - z * z);
       const phi = startPhi + k * GOLDEN;
       const dir = new THREE.Vector3(ring * Math.cos(phi), z, ring * Math.sin(phi));
-      const pos = center.clone().addScaledVector(dir, R + lerp(-0.12, 0.12, r()) + (vase ? (isLilyKind(ro.color) || ro.color === "gardenia" ? 0.35 : isTulip(ro.color) ? 0.2 : isHydrangea(ro.color) ? 0.3 : -0.1) : 0));
+      const pos = center.clone().addScaledVector(dir, R + lerp(-0.12, 0.12, r()) + (vase ? (plan.roseFocus ? (isLilyKind(ro.color) ? -0.05 : 0.1) : isLilyKind(ro.color) || ro.color === "gardenia" ? 0.35 : isTulip(ro.color) ? 0.2 : isHydrangea(ro.color) ? 0.3 : -0.1) : 0));
       pos.y = center.y + (pos.y - center.y) * stretchY;
       pos.x += lerp(-0.08, 0.08, r()); pos.z += lerp(-0.08, 0.08, r());
       const axis = pos.clone().sub(conv).normalize().lerp(dir, 0.6).normalize();
@@ -495,7 +495,7 @@ export class Bouquet3D {
         .multiply(new THREE.Quaternion().setFromAxisAngle(up, r() * Math.PI * 2));
       return {
         color: ro.color, pos, axis, q,
-        scale: lerp(0.47, 0.55, r()) * (ro.color === "sunflower" ? 1.3 : isLilyKind(ro.color) ? 1.75 : ro.color === "gardenia" ? 1.95 : isTulip(ro.color) ? 1.3 : isHydrangea(ro.color) ? 1.7 : (plan.vase && !plan.roses.some((x) => isLilyKind(x.color)) ? 1.18 : 1)),
+        scale: plan.roseFocus ? lerp(0.47, 0.55, r()) * (isLilyKind(ro.color) ? 1.3 : 1.28) : lerp(0.47, 0.55, r()) * (ro.color === "sunflower" ? 1.3 : isLilyKind(ro.color) ? 1.75 : ro.color === "gardenia" ? 1.95 : isTulip(ro.color) ? 1.3 : isHydrangea(ro.color) ? 1.7 : (plan.vase && !plan.roses.some((x) => isLilyKind(x.color)) ? 1.18 : 1)),
         tint: lerp(0, 1, r()),
         phase: r() * Math.PI * 2,
         delay: animate ? 0.25 + k * 0.07 + r() * 0.15 : -10,
@@ -837,6 +837,7 @@ export class Bouquet3D {
     if (type === "ceramic") return this.addCeramicVase(g);
     if (type === "ribbed") return this.addRibbedVase(g);
     if (type === "bubble") return this.addBubbleVase(g);
+    if (type === "crystal") return this.addCrystalVase(g);
     const glass = (opacity, color = "#eef7f6") => new THREE.MeshPhysicalMaterial({
       color, transparent: true, opacity, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05,
       side: THREE.DoubleSide, depthWrite: false,
@@ -863,6 +864,35 @@ export class Bouquet3D {
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.y = -2.72;
     g.add(shadow);
+  }
+
+  // faceted cut-crystal vase with a gold rim and gold foot
+  addCrystalVase(g) {
+    const prof = [[0, -2.78], [0.62, -2.78], [0.64, -2.68], [0.44, -2.56], [0.4, -2.3], [0.5, -1.9], [0.68, -1.3], [0.84, -0.7], [0.96, -0.2], [1.02, 0.06]]
+      .map(([x, y]) => new THREE.Vector2(x, y));
+    const crystal = (opacity, color) => new THREE.MeshPhysicalMaterial({
+      color, transparent: true, opacity, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1,
+      flatShading: true, side: THREE.DoubleSide, depthWrite: false,
+    });
+    const a = new THREE.Mesh(new THREE.LatheGeometry(prof, 12), crystal(0.36, "#e6eef9"));
+    const b = new THREE.Mesh(new THREE.LatheGeometry(prof, 12), crystal(0.2, "#ffffff"));
+    b.rotation.y = Math.PI / 12; b.scale.set(1.012, 1, 1.012);          // second layer of facets = diamond cut
+    a.renderOrder = 3; b.renderOrder = 3;
+    const gold = new THREE.MeshPhysicalMaterial({ color: "#d9b25c", metalness: 0.75, roughness: 0.25, clearcoat: 1, emissive: new THREE.Color("#6b4e14"), emissiveIntensity: 0.35 });
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.03, 10, 72), gold);
+    rim.rotation.x = Math.PI / 2; rim.position.y = 0.06;
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.66, 0.1, 56), gold);
+    foot.position.y = -2.74;
+    const water = new THREE.Mesh(new THREE.LatheGeometry(prof.slice(3, 7).map((v) => new THREE.Vector2(v.x * 0.92, v.y)), 28), crystal(0.14, "#dcecf4"));
+    water.renderOrder = 1;
+    const shine = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 2.1), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.4, depthWrite: false }));
+    shine.position.set(0.5, -1.0, 0.66); shine.rotation.y = 0.65; shine.renderOrder = 4;
+    const shine2 = shine.clone(); shine2.position.set(-0.42, -1.1, 0.6); shine2.rotation.y = -0.6; shine2.scale.set(0.6, 0.7, 1);
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.25, 40), new THREE.MeshBasicMaterial({ color: "#7a3a44", transparent: true, opacity: 0.1, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -2.8;
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.LatheGeometry(prof, 12), 10), new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55, depthWrite: false }));
+    edges.renderOrder = 4;
+    g.add(water, a, b, edges, rim, foot, shine, shine2, shadow);
   }
 
   // round "bubble" glass vase with a soft pink tint and a little lip
@@ -1264,9 +1294,9 @@ export class Bouquet3D {
   }
 
   /* ----- send love: hearts float up out of the whole bouquet ----- */
-  love() {
+  love(auto = false) {
     if (!this.group) return;
-    this.onInteract?.();
+    if (!auto) this.onInteract?.();
     this.group.updateMatrixWorld();
     const colors = ["#e0294a", "#ff7a99", "#ff4f7b", "#ffb3c6"];
     for (let i = 0; i < 22; i++) {

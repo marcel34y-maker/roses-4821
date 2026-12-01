@@ -70,6 +70,7 @@ const SPECIAL_STYLES = [
   { name: "Tulip Garden", mix: { tulippink: 0.26, tulippurple: 0.2, tulipcoral: 0.16, tulipwhite: 0.16, white: 0.22 }, count: [18, 20], vase: "ribbed" },
   { name: "Sunday Morning", mix: { lavender: 0.26, tulipyellow: 0.2, tulippink: 0.14, gardenia: 0.2, white: 0.2 }, count: [17, 19], vase: "ceramic" },
   { name: "Falling in Love", mix: { hydrangeapink: 0.2, hydrangeapurple: 0.14, red: 0.28, pink: 0.22, tulipwhite: 0.16 }, count: [16, 18], vase: "bubble" },
+  { name: "Anniversary", mix: { red: 0.46, pink: 0.37, lily: 0.17 }, count: [19, 21], vase: "crystal", buds: 5, celebrate: true, roseFocus: true },
   { name: "Lilies & Roses", mix: { lily: 0.55, pink: 0.22, white: 0.15, red: 0.08 }, count: [14, 16], vase: true, buds: 8 },
 ];
 
@@ -123,7 +124,7 @@ function planFor(dateKey) {
   if (style.wrap != null) wrap = WRAPS[style.wrap];
   if (style.ribbon) ribbon = style.ribbon;
   if (style.filler != null) filler = style.filler;
-  return { name: style.name, wrap, ribbon, roses, filler, vase: style.vase || false, buds: style.buds || 0, autumn: !!style.autumn, r };
+  return { name: style.name, wrap, ribbon, roses, filler, vase: style.vase || false, buds: style.buds || 0, autumn: !!style.autumn, celebrate: !!style.celebrate, roseFocus: !!style.roseFocus, r };
 }
 
 /* ---------- notes ---------- */
@@ -210,6 +211,9 @@ function showDay(key, animate) {
   $("bouquet").hidden = false;
   const plan = planFor(key);
   getScene().build(plan, plan.r, animate);
+  // special days: hearts burst out on their own once the flowers have bloomed
+  clearTimeout(window.__celebrate);
+  if (plan.celebrate) window.__celebrate = setTimeout(() => scene && selected === key && scene.love(true), animate ? 2600 : 700);
 
   const label = $("bouquet-name");
   const allOf = (c) => plan.roses.every((x) => x.color === c);
