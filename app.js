@@ -71,6 +71,7 @@ const SPECIAL_STYLES = [
   { name: "Sunday Morning", mix: { lavender: 0.26, tulipyellow: 0.2, tulippink: 0.14, gardenia: 0.2, white: 0.2 }, count: [17, 19], vase: "ceramic" },
   { name: "Falling in Love", mix: { hydrangeapink: 0.2, hydrangeapurple: 0.14, red: 0.28, pink: 0.22, tulipwhite: 0.16 }, count: [16, 18], vase: "bubble" },
   { name: "Anniversary", mix: { red: 0.46, pink: 0.37, lily: 0.17 }, count: [19, 21], vase: "crystal", buds: 5, celebrate: true, roseFocus: true },
+  { name: "Forever", mix: { peonypink: 0.32, peonycoral: 0.14, peonywhite: 0.2, white: 0.34 }, count: [17, 19], vase: "pedestal" },
   { name: "Lilies & Roses", mix: { lily: 0.55, pink: 0.22, white: 0.15, red: 0.08 }, count: [14, 16], vase: true, buds: 8 },
 ];
 
