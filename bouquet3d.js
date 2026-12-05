@@ -22,6 +22,8 @@ export const ROSE_COLORS = {
   coral:    { petal: "#ef7a66", sheen: "#ffd6cc" },
   yellow:   { petal: "#f6d25e", sheen: "#fff4c8" },
   burgundy: { petal: "#4e0614", sheen: "#8a2a3c" },
+  cardinal: { petal: "#9c0018", sheen: "#d8384c" },
+  navy:     { petal: "#0f2a78", sheen: "#4f6fc8" },
   orange:   { petal: "#e8631a", sheen: "#ffb07a" },
   tulippink:   { petal: "#f27aa2" },
   hydrangeapink:   { petal: "#f4b3cc" },
@@ -540,7 +542,7 @@ export class Bouquet3D {
         .multiply(new THREE.Quaternion().setFromAxisAngle(up, r() * Math.PI * 2));
       return {
         color: ro.color, pos, axis, q,
-        scale: plan.roseFocus ? lerp(0.47, 0.55, r()) * (isLilyKind(ro.color) ? 1.3 : 1.28) : lerp(0.47, 0.55, r()) * (ro.color === "sunflower" ? 1.3 : isLilyKind(ro.color) ? 1.75 : ro.color === "gardenia" ? 1.95 : isTulip(ro.color) ? 1.3 : isHydrangea(ro.color) ? 1.7 : isPeony(ro.color) ? 1.55 : (plan.vase && !plan.roses.some((x) => isLilyKind(x.color)) ? 1.18 : 1)),
+        scale: plan.roseFocus ? lerp(0.47, 0.55, r()) * (isLilyKind(ro.color) ? 1.3 : 1.28) : lerp(0.47, 0.55, r()) * (ro.color === "sunflower" ? 1.3 : isLilyKind(ro.color) ? 1.75 : ro.color === "gardenia" ? 1.95 : isTulip(ro.color) ? 1.3 : isHydrangea(ro.color) ? (vase ? 1.7 : 1.3) : isPeony(ro.color) ? 1.55 : (plan.vase && !plan.roses.some((x) => isLilyKind(x.color)) ? 1.18 : 1)),
         tint: lerp(0, 1, r()),
         phase: r() * Math.PI * 2,
         delay: animate ? 0.25 + k * 0.07 + r() * 0.15 : -10,
@@ -551,7 +553,9 @@ export class Bouquet3D {
     /* petals: one instanced mesh per petal ring, one instance per rose */
     this.petalMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true, side: THREE.DoubleSide, roughness: 0.55,
-      sheen: 1, sheenRoughness: 0.45, sheenColor: new THREE.Color("#ffd9e2"),
+      ...(this.roses.some((x) => ["navy", "cardinal", "burgundy"].includes(x.color))
+        ? { sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color("#ffffff") }       // deep colors stay deep
+        : { sheen: 1, sheenRoughness: 0.45, sheenColor: new THREE.Color("#ffd9e2") }),
     });
     const tint = new THREE.Color();
     this.petalMeshes = SHARED.petals.map((geo) => {

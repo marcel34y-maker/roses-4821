@@ -74,6 +74,7 @@ const SPECIAL_STYLES = [
   { name: "Forever", mix: { peonypink: 0.32, peonycoral: 0.14, peonywhite: 0.2, white: 0.34 }, count: [17, 19], vase: "pedestal" },
   { name: "Morning Breeze", mix: { hydrangeablue: 0.32, peonywhite: 0.2, white: 0.24, lavender: 0.24 }, count: [17, 19], vase: "ribbed" },
   { name: "Here For You", mix: { peonypink: 0.24, peonyblush: 0.16, pink: 0.26, white: 0.2, gardenia: 0.14 }, count: [17, 19], vase: "bubble" },
+  { name: "Bear Down", mix: { cardinal: 0.42, navy: 0.32, hydrangeablue: 0.16, white: 0.1 }, count: [22, 24], wrap: { front: "#1b2a4e", back: "#121d38" }, ribbon: "#b00a24", filler: true },
   { name: "Lilies & Roses", mix: { lily: 0.55, pink: 0.22, white: 0.15, red: 0.08 }, count: [14, 16], vase: true, buds: 8 },
 ];
 
@@ -86,7 +87,7 @@ const WRAPS = [
 ];
 const RIBBONS = ["#b3122b", "#f2a5b8", "#fffaf2", "#c9a24a"];
 
-const ROSE_KINDS = ["red", "pink", "white", "peach", "lavender", "coral", "yellow", "burgundy", "orange"];
+const ROSE_KINDS = ["red", "pink", "white", "peach", "lavender", "coral", "yellow", "burgundy", "orange", "cardinal", "navy"];
 
 function chooseColor(mix, r) {
   let x = r(), acc = 0;
@@ -124,7 +125,7 @@ function planFor(dateKey) {
   const count = lo + Math.floor(r() * (hi - lo + 1));
   const roses = Array.from({ length: count }, () => ({ color: chooseColor(style.mix, r) }));
   let filler = r() < 0.6;
-  if (style.wrap != null) wrap = WRAPS[style.wrap];
+  if (style.wrap != null) wrap = typeof style.wrap === "object" ? style.wrap : WRAPS[style.wrap];
   if (style.ribbon) ribbon = style.ribbon;
   if (style.filler != null) filler = style.filler;
   return { name: style.name, wrap, ribbon, roses, filler, vase: style.vase || false, buds: style.buds || 0, autumn: !!style.autumn, celebrate: !!style.celebrate, roseFocus: !!style.roseFocus, r };
