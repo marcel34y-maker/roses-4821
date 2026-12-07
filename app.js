@@ -75,6 +75,7 @@ const SPECIAL_STYLES = [
   { name: "Morning Breeze", mix: { hydrangeablue: 0.32, peonywhite: 0.2, white: 0.24, lavender: 0.24 }, count: [17, 19], vase: "ribbed" },
   { name: "Here For You", mix: { peonypink: 0.24, peonyblush: 0.16, pink: 0.26, white: 0.2, gardenia: 0.14 }, count: [17, 19], vase: "bubble" },
   { name: "Bear Down", mix: { cardinal: 0.42, navy: 0.32, hydrangeablue: 0.16, white: 0.1 }, count: [22, 24], wrap: { front: "#1b2a4e", back: "#121d38" }, ribbon: "#b00a24", filler: true },
+  { name: "Happy Place", mix: { peonycoral: 0.22, tulipyellow: 0.18, tulipcoral: 0.16, peach: 0.24, white: 0.2 }, count: [18, 20], vase: "crystal" },
   { name: "Lilies & Roses", mix: { lily: 0.55, pink: 0.22, white: 0.15, red: 0.08 }, count: [14, 16], vase: true, buds: 8 },
 ];
 
