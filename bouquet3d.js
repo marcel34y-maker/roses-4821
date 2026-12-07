@@ -904,6 +904,7 @@ export class Bouquet3D {
 
   addVase(g, type) {
     if (type === "ceramic") return this.addCeramicVase(g);
+    if (type === "terracotta") return this.addCeramicVase(g, true);
     if (type === "ribbed") return this.addRibbedVase(g);
     if (type === "bubble") return this.addBubbleVase(g);
     if (type === "crystal") return this.addCrystalVase(g);
@@ -1065,7 +1066,7 @@ export class Bouquet3D {
   }
 
   // glossy blush ceramic vase: rounded body, slim neck, flared lip, gold trim
-  addCeramicVase(g) {
+  addCeramicVase(g, terracotta = false) {
     const profile = [
       [0.0, -2.75], [0.48, -2.75], [0.52, -2.68], [0.5, -2.6], [0.62, -2.35], [0.86, -2.0], [0.98, -1.6],
       [0.96, -1.2], [0.84, -0.85], [0.66, -0.5], [0.6, -0.28], [0.64, -0.1], [0.76, 0.02], [0.8, 0.06],
@@ -1073,9 +1074,13 @@ export class Bouquet3D {
     ].map(([x, y]) => new THREE.Vector2(x, y));
     const body = new THREE.Mesh(
       new THREE.LatheGeometry(profile, 72),
-      new THREE.MeshPhysicalMaterial({ color: "#f2d9d6", roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.4, sheenColor: new THREE.Color("#ffffff"), side: THREE.DoubleSide })
+      terracotta
+        ? new THREE.MeshStandardMaterial({ color: "#c46a43", roughness: 0.92, side: THREE.DoubleSide })      // matte desert clay
+        : new THREE.MeshPhysicalMaterial({ color: "#f2d9d6", roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.4, sheenColor: new THREE.Color("#ffffff"), side: THREE.DoubleSide })
     );
-    const gold = new THREE.MeshPhysicalMaterial({ color: "#d8b25e", metalness: 0.75, roughness: 0.28, clearcoat: 1, emissive: new THREE.Color("#6b4e14"), emissiveIntensity: 0.35 });
+    const gold = terracotta
+      ? new THREE.MeshStandardMaterial({ color: "#f3e6d4", roughness: 0.8 })                                  // painted cream bands
+      : new THREE.MeshPhysicalMaterial({ color: "#d8b25e", metalness: 0.75, roughness: 0.28, clearcoat: 1, emissive: new THREE.Color("#6b4e14"), emissiveIntensity: 0.35 });
     const lip = new THREE.Mesh(new THREE.TorusGeometry(0.775, 0.03, 10, 72), gold);
     lip.rotation.x = Math.PI / 2; lip.position.y = 0.06;
     const band = new THREE.Mesh(new THREE.TorusGeometry(0.985, 0.022, 10, 72), gold);
