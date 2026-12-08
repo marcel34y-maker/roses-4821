@@ -77,6 +77,7 @@ const SPECIAL_STYLES = [
   { name: "Bear Down", mix: { cardinal: 0.42, navy: 0.32, hydrangeablue: 0.16, white: 0.1 }, count: [22, 24], wrap: { front: "#1b2a4e", back: "#121d38" }, ribbon: "#b00a24", filler: true },
   { name: "Happy Place", mix: { peonycoral: 0.22, tulipyellow: 0.18, tulipcoral: 0.16, peach: 0.24, white: 0.2 }, count: [18, 20], vase: "crystal" },
   { name: "Desert Sunset", mix: { coral: 0.2, orange: 0.16, pink: 0.16, cardinal: 0.12, tigerlily: 0.2, lily: 0.16 }, count: [18, 20], vase: "terracotta", buds: 4, roseFocus: true },
+  { name: "Lavender Dreams", mix: { tulippurple: 0.24, lavender: 0.26, hydrangeapurple: 0.16, white: 0.2, gardenia: 0.14 }, count: [18, 20], vase: "pedestal" },
   { name: "Lilies & Roses", mix: { lily: 0.55, pink: 0.22, white: 0.15, red: 0.08 }, count: [14, 16], vase: true, buds: 8 },
 ];
 
