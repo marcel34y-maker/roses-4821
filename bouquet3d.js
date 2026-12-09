@@ -37,6 +37,7 @@ export const ROSE_COLORS = {
   tulipwhite:  { petal: "#fbf6ee" },
   tulipcoral:  { petal: "#f47c5c" },
   tulipyellow: { petal: "#f6cd45" },
+  tulipred:    { petal: "#cf1426" },
   gardenia: { petal: "#fbf5e4", sheen: "#ffffff" },
 };
 // lily varieties: same flower shape, different coloring
@@ -46,7 +47,7 @@ const LILY_TINTS = {
   goldlily:  (t, c) => c.setRGB(1, lerp(0.74, 0.82, t), lerp(0.08, 0.16, t)),   // golden yellow
 };
 const isLilyKind = (c) => c in LILY_TINTS;
-const TULIP_COLORS = { tulippink: "#f27aa2", tulippurple: "#9a5cc4", tulipwhite: "#fbf6ee", tulipcoral: "#f47c5c", tulipyellow: "#f6cd45" };
+const TULIP_COLORS = { tulippink: "#f27aa2", tulippurple: "#9a5cc4", tulipwhite: "#fbf6ee", tulipcoral: "#f47c5c", tulipyellow: "#f6cd45", tulipred: "#cf1426" };
 const isTulip = (c) => c in TULIP_COLORS;
 const HYDRANGEA_COLORS = { hydrangeapink: ["#f4b3cc", "#eea0bf", "#f8c8d9", "#e9b2d6"], hydrangeapurple: ["#b99be0", "#a98ad6", "#c9b0ea", "#9f8fd8"], hydrangeablue: ["#9db4ea", "#8aa4e2", "#b4c6f0", "#a29be0"] };
 const isHydrangea = (c) => c in HYDRANGEA_COLORS;
