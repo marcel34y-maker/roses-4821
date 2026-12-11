@@ -80,6 +80,7 @@ const SPECIAL_STYLES = [
   { name: "Lavender Dreams", mix: { tulippurple: 0.24, lavender: 0.26, hydrangeapurple: 0.16, white: 0.2, gardenia: 0.14 }, count: [18, 20], vase: "pedestal" },
   { name: "Missing You", mix: { tulipred: 0.34, peonypink: 0.18, red: 0.22, pink: 0.14, white: 0.12 }, count: [19, 21], vase: true },
   { name: "First Frost", mix: { white: 0.26, peonywhite: 0.18, tulipwhite: 0.12, gardenia: 0.14, cardinal: 0.3 }, count: [19, 21], vase: "crystal" },
+  { name: "Blush Hour", mix: { peonyblush: 0.2, tulippink: 0.2, hydrangeapink: 0.16, peach: 0.22, white: 0.22 }, count: [18, 20], vase: "ribbed" },
   { name: "Lilies & Roses", mix: { lily: 0.55, pink: 0.22, white: 0.15, red: 0.08 }, count: [14, 16], vase: true, buds: 8 },
 ];
 
