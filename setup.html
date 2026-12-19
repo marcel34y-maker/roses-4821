@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Roses · set the passcode</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="setup">
+    <header>
+      <p class="eyebrow">For Marcel only</p>
+      <h1>Set her passcode</h1>
+    </header>
+
+    <section class="panel">
+      <p>Pick the passcode she'll type once to unlock her notes. It never leaves this device: not GitHub, not Claude, nobody.</p>
+      <p class="tip">Use <b>8 or more numbers</b> (like a special date: 08292026) or <b>10+ characters</b> (like <i>our-first-date-was-tacos</i>). 4-digit codes can be cracked in minutes, so they're not allowed.</p>
+
+      <label for="pass1">Passcode</label>
+      <input id="pass1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+      <label for="pass2">Type it again</label>
+      <input id="pass2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+      <label class="check"><input id="show" type="checkbox"> Show passcode</label>
+
+      <button id="make" type="button">Create the lock</button>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section class="panel" id="result" hidden>
+      <h2>Done! Now send this to Claude</h2>
+      <p>This is the lock (not the passcode). It's safe to send. Copy it and paste it into your chat with Claude.</p>
+      <textarea id="lockText" readonly rows="8"></textarea>
+      <button id="copy" type="button">Copy</button>
+      <p class="tip">Then tell Anastasia the passcode yourself, in person or by text. Write it down somewhere safe: if you both forget it, the old notes can't be recovered.</p>
+    </section>
+  </main>
+  <script type="module" src="setup.js"></script>
+</body>
+</html>

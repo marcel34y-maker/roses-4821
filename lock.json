@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 600000,
+  "salt": "ExI/3P0dBQtiCIWqOVarBQ==",
+  "iv": "VbsX/ttu3ZXcIDgV",
+  "privateKey": "R4ycLTMwQ9cdwT+KpEM7MxQEwuXl/leLqj32jMUJmdg3Q8ZnST36CSd1o/iiHsBXm+s/YZckMw7dR2rxzDOodNYsE/wCpuQCEdlnHHYfYxPWvClR5v4DFVs1IfrR0/+P9pMkQfE9k/KziyudwSRftTp5jOcK6tTo/RmJiHla1FoHsK8l2kgpUhG4P/nEWbrHMP1XIv0uvGs+fGDAc1cMvzSrSv908TjWHhQAvS+5cJ8nZRaFSXaGVmfYAvGMsXG0FiwA4WBUYuhrlh7iVtoTaEVNIM6v2wFkNrDgs+oOcSPO27jM",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "Fd4e9k0IXYR3epW5QpTZqwINZ86gZMGcGZe5W3kZWjU",
+    "y": "zpv7PcDVjjcCltbOZ1gcBiSkRGYQZwGZ9XFfxlrjyKM"
+  },
+  "numeric": true
+}

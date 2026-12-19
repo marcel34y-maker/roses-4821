@@ -1,0 +1,301 @@
+{
+  "notes": {
+    "2026-11-18": {
+      "x": "YrydAPipc2w0DqajgfV4axoM9IsZtgH99j90Ngu8st4",
+      "y": "GvLd5Nj5aC2QLDNSkfTL_1OeUC7AiQoqD9g2rfu_y8c",
+      "iv": "khfzrjXH0tVQbuSX",
+      "ct": "pLS/Is/lsJ1BIWEIOvuRi//sCSolQdeCsOLdmghE1W2UXoOaD6/X8SD3SHHR5+HTDzLW8YDkJkzci3Ma0FpxdkYbG4LCP472SKFLEAC13lRzb6J1vqyIW7EAcHzTMIUpoYtE4sMno5Lup7CX269vmL309BqKxheUL50HfynvQZzweQNMYssCqlQXgK/+YMW42A=="
+    },
+    "2026-11-19": {
+      "x": "p4PEDpuFYqxHmVL7xmFWSTf13ztBlVPBC_WTo_6xjDM",
+      "y": "gw6C4vm1kdJ1gJZe1XZ0hm9VDK-a2HyuJklKODW_n4M",
+      "iv": "1eZfc8Rro8eeagzA",
+      "ct": "efWhkolGuTIhbQLZWEHzLPGOWcb/YLmrkRd2Ud+B1LayHzttxbPAeB5WuW1UQdoGvPJtZA=="
+    },
+    "2026-11-20": {
+      "x": "Zk_kRqlM9HT4o66fWbyMOeyJQ8NjT-BP3moF2NsIHcQ",
+      "y": "BlEm4qMVbOqm-ty-94WehE_1yuziTUEvrWEoQr_7nso",
+      "iv": "e1z6pa3Zn9Q3hfTg",
+      "ct": "gWA4gKU15mAvTsn0KQ62OGEB24MDQfnZUvRBNVIdjUj/mKrGOtF6rzn4k/zK4qBfpusYgSuxIc45BXrc8JiC7TLIHtXsTteuh/bB1QDY8/6Cc8zlblpUtGELvRMfxY46DIUqS4oNBn3TwroVzFfKFauIC0MJmWCFFnUPZ+T485tPELtMtg=="
+    },
+    "2026-11-21": {
+      "x": "YDD80ddTmxaCxn1PMXdo1-W0TjWTSQULXCzmuENb980",
+      "y": "rEHmB341wtOMR7GElnScJUx5bWzl-ApMyvVhHEiH-D8",
+      "iv": "vPrVKcO9EhYqBPGR",
+      "ct": "v9bAlZuhjuPxQLP4T4lpoYkoZDs6KK7m4Oa53ow9uBfZy/LyCNjl5NpvMA6tS5FHq57DGcfMYQ3o4NKPmh4FXREMZTL0lpE1Tn2d1h88bzmY/A2dFJXlQZtk3c8rMKk6PsWNHg63lqZLoFk="
+    },
+    "2026-11-22": {
+      "x": "tTt5PbAig00HQENafDdkkM1wibWyWaW35xeJZJlMZ5Y",
+      "y": "xxfC_xRvKAvTpo938mA8dmgf_bAUatUJIiJqNJXFxgM",
+      "iv": "cEX+e5RrQ5PW/AKx",
+      "ct": "zrQZpgx9dFkczGPWNNbbznPzsALfAr5QcyS4NMVuzNH0hD0sgZTbQhHpDkfUUz0="
+    },
+    "2026-11-23": {
+      "x": "wJQ7tC3iAAJhWVrVlUvt8lvChRA-tJrN-KePkCbFcr0",
+      "y": "VuvGM6a1AkFgiqW0cvWs7e1YFMcEwh25Pn7EMYKvlSg",
+      "iv": "vxNSQz4IcOpab76i",
+      "ct": "1zq+jnZM+dW8KM1wdRyQRkd7jfa5VeCbUQDWp85SlNHDEEw7rNq2BXMIBO5GskkCjXZY+/hpWOwlySb2hkUnZQFup8I="
+    },
+    "2026-11-24": {
+      "x": "P_zu0XEIwOGzObm-Kg_W_qpfs5utO2JQXT4GwnStTgI",
+      "y": "qRgWX2t4TceiuZViEZ-llVYhXcaxjjMVzVMGAg-rvos",
+      "iv": "SqkSexFMGlnPejIL",
+      "ct": "tX/oU3QYxaxC2O0hUiQWA7Js52v1xcOqXCp2+wWMHyNvwTq84g5i5RVd2cbA50Extq5XXTQZpyM="
+    },
+    "2026-11-25": {
+      "x": "p0aAoerFvbuPwUVvLY-uHaGRnhsRhHOf8C3gUWQe8S8",
+      "y": "GSxAX3KGe-FVsudR4pQbr-fZu4ZuRJ0lZJwf3Yr1mhQ",
+      "iv": "iS5Ma/DYGYWyGx4N",
+      "ct": "eDTDqrRG4xZAr4YT4yGXp7q1wC1Zu1I6ipRNJ0YrWv6aODjDu54sSwU="
+    },
+    "2026-11-26": {
+      "x": "OLWaynjn-stqJjUTGIEMxMbVsSSvYuIdFDRhKXGbYhY",
+      "y": "2pByt4AhedMtLMKkivtx2UyHSDABo2g6TiynmpqByL0",
+      "iv": "pbr1H3rlweNUXdCJ",
+      "ct": "JWMYkKKcifJBMVWdIyzHty+hIIO5g2udQgpXwoFEbzEMEOGKdeRvmrtyGzT/ITn9xItCpCjBwNbdZFTqULmitEtmYcm7AH3jIJ++wB0sc4lg7p5hvBd8lcKv"
+    },
+    "2026-11-27": {
+      "x": "1EexHZ7BsRq9hQY_tEhroD60Wwrpj2-IKY4ZSTSTiA4",
+      "y": "6lQe5kPG7Mf48o-HgMrmDzBSpKBJV0B2WD2wQm9Wt4s",
+      "iv": "I5IBLNwlSCquymrC",
+      "ct": "bb1R/gwOfp2STOv29d+g7k/DtTGkBnK1yTm48bG+N5NCagdvJN2Q93EZ0W/u8TsH7oByX5xvF0pgrMh0xVWkHFFwVI4nRWp2nYS9sKBpUzGLJ2ghCTw="
+    },
+    "2026-11-28": {
+      "x": "t_wdC7UkAKBf9lLpf0Oc86y-jtFihcJo5MfqYz9gm7I",
+      "y": "UgGfpyFoCXQ1dg-Refs09sr7Viv7DOGO9hPb_iItrQM",
+      "iv": "izCEhQ7qd/aUyhVZ",
+      "ct": "iAHHgh09LMMg9GzWkB9GjlScTqIwZWxU+hV9ZctAW7heh8kaCHg+KhvxUw5UIs5kDWyYMzwkqzzmh5LbQNarwd7Q+5H7y814+geEyg=="
+    },
+    "2026-11-29": {
+      "x": "ne_rVCdLsUCM6MLWte6A54q5hxSiREtB6LlzHFD-CpY",
+      "y": "8KhZWS8IKGecCIeBd44twB8y-_UoAe8utL5VPG01G6w",
+      "iv": "q6mhlqFf28Cnc+A7",
+      "ct": "cZxVnqCl9zQBZmOKjzDWT583Fv54a2csQ7bVv6kptLpILK2hPllBDQ+iEc9KP+5M800z99YI2wnk8abSedHON7SCd80ugA=="
+    },
+    "2026-11-30": {
+      "x": "Rng7eY9U6frsfDdWFMlJJYkwjlux1JIKxVQK4Truz1M",
+      "y": "lSs7rzUPdGnCOwlHzY369becmyN6RlZ9UiO_PyeHidA",
+      "iv": "RoBIY5hE+kzJSqWg",
+      "ct": "yJ4p/Yn9nEYywV1xtouELOoKyFUcJP6OmBk91yXQ/3Q07TAr4FmJP2M4zlxBHt8NaON4zmjI"
+    },
+    "2026-12-01": {
+      "x": "OHaPO0JTmawjUkfRUAU9C7sSCm_seMnrBfXCDJkCC3Q",
+      "y": "BhKW16w5MD4ItLhJ6Mk7TXdM6ShlTTh_clmIByfpT20",
+      "iv": "ufbgr7N5s2+BWK2i",
+      "ct": "xCfWJVgLHrwhxY6VeMfEya9YVLmwqnk8+0c/HKiBZrnNVrO2obmtaQDE2yjFKd8bp2IpLp0Vzoi+X8bqsawo"
+    },
+    "2026-12-02": {
+      "x": "iwJSv-m-vWZ-lML94MFv_UUGy-4B5DCUWvaQfEMq2-I",
+      "y": "YVNBvfPHFsNOi_aHEAjfbOzalNuNyrOX7BdJ8bm46Lc",
+      "iv": "nVwmUXdS7xxBr7BL",
+      "ct": "2fAx0y0EVUldryT0U3fXvjbP62hrVezH0slXj08FiIz1+O4OacOyoRe/uWlie/47dK0EGYMJF+MSqVAflKbXEjInMBCuEhf2"
+    },
+    "2026-12-03": {
+      "x": "IhIVMJXLMdrUTIdpjOciWd6opPNwUjaNrfgFW2v8oPQ",
+      "y": "Kc0E9r_LZKDTmAZW5hbEA3eI5ek4mPZmtOuhyP-1RJ0",
+      "iv": "q9hk74sbQT0ZfA2i",
+      "ct": "L7nZuuqAb/KBNqx1obKrwcj7/iCiXgc/3aVMUXeoBfZJP6JqcCSePt3LMqDXrP1PbjfE6tzoAl6RzcU="
+    },
+    "2026-12-04": {
+      "x": "ospO5e9ned_J4MUiPe8oztjabLXpdFuhiCLZXCZV3xw",
+      "y": "G2KIX6dPhATXOs6RhiP3BApCydciFe-S3w6tdskzG4M",
+      "iv": "7aaxK1UNgCwfXmQQ",
+      "ct": "Kk79W6JKLf/zBHrzH65ZOhXXybzrLenMR0tHydmTJ9ttbaes+iIJhsnT4a14xcmaMeO4ZeyUmJhUnY+6zG7qB80+fwDG/b5NdByjK6YSJ3Y1YAvwa5pLJtfhJtPkDYsXTYDrs9HG8TCW3fmFVubdRwVilrElztliuj4VZEvAvKCY+sWwKj9csAk="
+    },
+    "2026-12-05": {
+      "x": "ybJS6hMLXHu_PSVAnGVhjp96lRxqHDboEBXjaPswt7A",
+      "y": "GFCjBQj3Bp09iuhxNu4K58e2TSZ4qkiyUhTTslFd-Ds",
+      "iv": "N0Y8jsych32Gs9zz",
+      "ct": "2rPsh8D4iQvUYkzUaf27phfITc2HKmLkRzQwivsaE/q15cWAo6WJ"
+    },
+    "2026-12-06": {
+      "x": "1NPFFfHnPq7WrfQqRg57UUc2VnrKZHshOwNaPttVA1Q",
+      "y": "4ZpxcUc9PB43R3Ei7sfh_GwxLyVUUz6--cWklC2OryM",
+      "iv": "z3/oPsS0CvtkTY3a",
+      "ct": "3QneQ0dQf9+piDbHXZJbjnx6AG6gnv8TV53GpSDcloYzsS6UYuvBAgoAWRhu+e9e3Gk5XkvMy61pD5VKU2b+iYZO/pdHkh5e49wS6leF4UPooxmA"
+    },
+    "2026-12-07": {
+      "x": "291BaxtRFqfGrC50rhXfL57W9iipkOrHF-GIKADppyo",
+      "y": "qeUiKUgEN22YipZk8mBOyhqTGoV6VTF8Ve0jKp5415A",
+      "iv": "kHcv/mOYtOuxkH2l",
+      "ct": "fXAso6xUz2ZRWsPBeMxnAanz3E1Jy08WPYu3TfORkDvHFE/Ut3ZMYhg7WYukj1QP5tulYgIAVZKCZB6NEDE93t0kgy86YQIlAgQfwiCQNdn6424J"
+    },
+    "2026-12-08": {
+      "x": "AIhhFXV3NCjjDfHdxPJH6midRl0qsuXdWxPopa2H4-o",
+      "y": "ggq8GE_rOnaRrNddfxVmiMGb6NkHGCzTWh0kKrrlZMM",
+      "iv": "ELLYXEeoj4rxS4hm",
+      "ct": "lcqPRJ4A2E15LccIDeR5WG+CRD+fVJI7ZeuxBW/jRa6TNoW625I9eCseiqOeViUXsk6fT4MBp9+6"
+    },
+    "2026-12-09": {
+      "x": "WvKsYIn_0xPvmaAJ4-lkOP8qHLFySd4xPnymYCXKUR0",
+      "y": "iI-oMJRJtWy9Qd-YZxO09MCYH9_sAD5XLCn22DzBVWM",
+      "iv": "jP6hYQZNdrrwImYO",
+      "ct": "7NCxrx++KC21mYeTBI6x/nBiWgEBaQKFqZGN8x4Zy9p/"
+    },
+    "2026-12-10": {
+      "x": "FWGSH5ft22R23gZtDKCK9XcNEGo5upzVrHtLlNuy6Gw",
+      "y": "Bew6gQxj4ArZByB3s7ySLItSczNKPsNpPV8Ky1Gyeh8",
+      "iv": "H/qSFi7puCMBx3/C",
+      "ct": "+SKgMm/QqWQpxqjwr7WEP027MWgsXQKb32VUYyXnOkioz7TCSy0lCsSQ8qNc7iVYuJvjaR1ClhbwJS14sy+ZXMVRMwq/Y6GO"
+    },
+    "2026-12-11": {
+      "x": "q_W5s9F9ehgHfWQGzgMjo1NgCVxCfEx96Qog59nXUwQ",
+      "y": "Qn5jtekvpI69UABK5HzrctKk5An9_d8im-uKqh41VJM",
+      "iv": "96h/URCJz7b5RYEX",
+      "ct": "pIDvg5vOB3olEprEHIG4XsWUBvjM+DMTh2SEqd06/zN8ZbHX+9guPqZUIXEGsGNHyO3Sv/gG2hUziAk="
+    },
+    "2026-12-12": {
+      "x": "nu5nLesee15QJy45tFIAwmpIm8YFIVXocR568WO-PFM",
+      "y": "V1NnlXfvipLCsFAwvzEYLvQEyB40xa3zdRMaccx3dnM",
+      "iv": "Ftnx4o9pdjZQ3Ezz",
+      "ct": "RxqvNgZ7BWc729AJIuuRVLh6/HjwmKynWbOJwuDJwJhi/WsUbWMhtkcRcRLf"
+    },
+    "2026-12-13": {
+      "x": "gqnfO3Uz69RwMCcBt6slskIsjKn-6hwovBzhxwq_Nhk",
+      "y": "K90TUrgicaoNQW4inb2Qo3ngKbQRzLpNRdQeGvD98pU",
+      "iv": "SW3yrNCmrMBiw9+X",
+      "ct": "fWdPJxYTQOm8VJY+tILHGmjD7n0ClQXQBmv3LfsnW4/PdRMUJ5xXP4UJIoLLcpQlnDp3E2Ja4jMGBO5kQR292JdUrdG0GrEsSkBwXeVRwzDtUUYE"
+    },
+    "2026-12-15": {
+      "x": "71XpwSXSuqoB4P0JtTCk-sNd-AMPyQgZ06o8Cg-f34c",
+      "y": "sAKg_FCd8MxjDUwezOzBebBzm5S5gO5WsFthRTIKL_w",
+      "iv": "7t6CjnWBdokwB+SV",
+      "ct": "dVDNQo6bOITPVuBdI2jSZ+8yz21hJJN3sc6XVMvcKLD/xK6qj0nNDTk1xa9ktGh6Zn4uRS3U4gOKnJerou8afxUMgOTE1l4="
+    },
+    "2026-12-16": {
+      "x": "fQs4b4hwAx_HOkHoMT3PYMzhsshYoz2mc9zS1NDsJXw",
+      "y": "JJ-LEj80V_edR7aVGPb7W4NuU6shmZ_ZHH88jzVVMIE",
+      "iv": "j5apMbH3Y86uyFyT",
+      "ct": "tL299+bLmFDjpxXZOVVfOzxKCReVo5Qh3RgSEMD77FYje6owW2ru2QGNyETJ/Kodxb8Md9vnZNBKU1O9lzyZ7Sy7B04UeYX3f2FcU1yztFH+ljMMz5XiJ+gf+iY3J6WhcLQ0uL4mP+Vb11tcpk+0+8b0O4FZs6LpCF1oCK5ZmA9MS5ZVhED4eiv0yPVM25UTb3s3hSdQlHidba3hhQ=="
+    },
+    "2026-12-19": {
+      "x": "djZKlHnC50uQWrO2PJ-RnkxynEW-PlAwITdMdEjEnkw",
+      "y": "Y6sP06IgUmm_4N2v15TEoEtUMjZ4JqLMdQKACabKuLw",
+      "iv": "Vpp3R1wBQhMSK2LT",
+      "ct": "vSyep4OiFlXUzbx7tUAst5bAo1lwZqlBqD9HgD8Z8QqVV3TzFiOkhZ+ZRyLC6RPrGvsq/pgOeMgkBL0iCubGIB37OwuN4QB1yAnraGP4sqQrtG1KLbHSTJQ/1nZ9U8ImePvjWHbJK5RNSQ=="
+    }
+  },
+  "bouquets": {
+    "2026-11-20": "Lilies & Roses",
+    "2026-11-21": "Sorbet & Gardenias",
+    "2026-11-22": "Autumn Sunrise",
+    "2026-11-23": "Roses in a Vase",
+    "2026-11-24": "Sweetheart",
+    "2026-11-25": "Cotton Candy",
+    "2026-11-26": "Harvest",
+    "2026-11-27": "Velvet",
+    "2026-11-28": "Tulip Garden",
+    "2026-11-29": "Sunday Morning",
+    "2026-11-30": "Falling in Love",
+    "2026-12-01": "Anniversary",
+    "2026-12-02": "Forever",
+    "2026-12-03": "Morning Breeze",
+    "2026-12-04": "Here For You",
+    "2026-12-05": "Bear Down",
+    "2026-12-06": "Happy Place",
+    "2026-12-07": "Desert Sunset",
+    "2026-12-08": "Lavender Dreams",
+    "2026-12-09": "Missing You",
+    "2026-12-10": "First Frost",
+    "2026-12-11": "Blush Hour",
+    "2026-12-12": "SantaCon",
+    "2026-12-13": "Golden Hour",
+    "2026-12-15": "Feel Better",
+    "2026-12-16": "Galaxy",
+    "2026-12-19": "Back in Bloom"
+  },
+  "whispers": [
+    "I love you",
+    "You're my favorite person",
+    "Thinking about you right now",
+    "You make everything better",
+    "Can't wait to hug you",
+    "You're so beautiful",
+    "Lucky me",
+    "Always yours",
+    "You light up my whole day",
+    "I'd pick you every time",
+    "My heart is yours",
+    "You're my person",
+    "I miss you already",
+    "You make me so happy",
+    "Your smile is my favorite thing",
+    "Home is wherever you are",
+    "You're amazing, you know that?",
+    "I'm so proud of you",
+    "Forever with you isn't long enough",
+    "You're my sunshine",
+    "Every day with you is a good day",
+    "You give me butterflies",
+    "I'm crazy about you",
+    "Te amo",
+    "You're my favorite hello",
+    "Still falling for you",
+    "You're one of a kind",
+    "You make my heart smile",
+    "Kiss me later?",
+    "I like you a lot. Like a lot a lot",
+    "Best thing that ever happened to me",
+    "So grateful for you",
+    "I think about you all the time",
+    "You're my happy place",
+    "Cutest girl in the world",
+    "You and me, always",
+    "My favorite notification is you",
+    "You deserve the whole world",
+    "I love your laugh",
+    "You've got my heart",
+    "Can't stop smiling because of you",
+    "You're so special to me",
+    "My favorite view is you",
+    "You're stuck with me",
+    "Sending you the biggest hug",
+    "You make ordinary days feel magic",
+    "I'm all yours",
+    "You're my everything",
+    "Best girlfriend ever",
+    "Thank you for being you",
+    "Counting down till I see you",
+    "You're prettier than all these flowers",
+    "Smile, you're loved",
+    "I adore you",
+    "Mi amor",
+    "Our future is my favorite daydream",
+    "You make me want to be better",
+    "Nobody compares to you",
+    "I'd send you flowers every day forever",
+    "You're my favorite part of every day"
+  ],
+  "backup": [
+    {
+      "x": "OoKyCW4HdcRzfGl8qQao3Uj8GwD6lfc8GgyCwNvxhTc",
+      "y": "dlBg7-VRrz4pFVUZa_X5bCVON-kVJ7CnC3cTC5845EU",
+      "iv": "lk3QcsBgJj5OhrLH",
+      "ct": "WDh6VpFBWyiVpj/Z1hHi1UdmNDsfNCSLquUPZgBtKTKOPybIiOz0qhVylBDuuf3tJR/q9cw52qRSQ81rCsBp"
+    },
+    {
+      "x": "kgZ8JShvAOh2zPfZXrCf0cfJEHEqo3JBfYy86Z5HNiI",
+      "y": "9TLeB4i2QigQoG7BUr89z1WgMeidZgFiUgJJPancckE",
+      "iv": "pDIU3J4SZq6FBAk3",
+      "ct": "L1ifTD9qbcp48rRnymKhJcRziFnestyX7yElVkuxoQTLlzrUbfmMYSnQmGJKe0G9FtANMaPSjRBnHadHYsD/l1I1rH+Zf/za2tsXdS0="
+    },
+    {
+      "x": "tLatFb-oe7aCY085yn0EWDjoW1fjdB5q7iQ171lkx-E",
+      "y": "eiHtE1Jm_cws2IH5WWR_Ti6SBuDP5b5S_ufeS1iANgI",
+      "iv": "DLvQSmmmDZGhLPGR",
+      "ct": "Fda7NSzSYqcyp0jQysXkjUDR7SRZc2zRNBXiS3nA8WZC3CiNV4qvM1mEP2K1u8URubINcbTa9SEvXoD2+bg="
+    },
+    {
+      "x": "dQj1U7Hb6-6OkkLgwgBpas8xr6NYTYpPm_zjMWaGQuQ",
+      "y": "MIpcrJ5myYT6EOcmCqf9bfDGv2UZc6gFAWxXgigY-Mk",
+      "iv": "s3dhfiZCscl6wY3/",
+      "ct": "HvgV/EQ52DfxyjdrqnTGVqfSHoYawvH/DL8ERlLftDG01q529uYQsXdmGtHSiP2PJH+1683D4wzic++L6LyqfKEx6A3pbXnVPPOd0aP7ZXKiFT5M+vIGz136PZTJ3HBFbQQTcLzGcg=="
+    },
+    {
+      "x": "POGjXUhZiiqrnbMmvM8QxvWDBdEsLq2JubnArkXIGJY",
+      "y": "SL8qpT4dm8jfGVdsFBOTe4uvc9R_OvdcRTT1VjsKaEE",
+      "iv": "lYTvfREIfnQF7SGT",
+      "ct": "fnKtk+9egg8+7Ua2OrORUwFamnG8bU/njvB880EINLlHSnEKfCkquyDoBY919AuRZkZ7m35bBNqRzzaV1yWabA0R6tGZr4IEiUeghlHzsybXPw0O"
+    }
+  ]
+}
