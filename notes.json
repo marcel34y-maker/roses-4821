@@ -173,6 +173,18 @@
       "y": "Y6sP06IgUmm_4N2v15TEoEtUMjZ4JqLMdQKACabKuLw",
       "iv": "Vpp3R1wBQhMSK2LT",
       "ct": "vSyep4OiFlXUzbx7tUAst5bAo1lwZqlBqD9HgD8Z8QqVV3TzFiOkhZ+ZRyLC6RPrGvsq/pgOeMgkBL0iCubGIB37OwuN4QB1yAnraGP4sqQrtG1KLbHSTJQ/1nZ9U8ImePvjWHbJK5RNSQ=="
+    },
+    "2026-12-20": {
+      "x": "IS0M9wFZetw_Jnq4qeZdsQiYnwgDl2lO2NIkAr0QUMQ",
+      "y": "ilwufrpeXFWvj7f-v_Ogc0CYxURgHxPXNXuBSChofEQ",
+      "iv": "uLNUD3guVWUSkVRq",
+      "ct": "vgN2gU/t6qP9B7R9n4xuv7lb07OKK8N7s6o3Caql8/f2KcAr9Oti/3/GTvuLUm/OKEaKd9KmgJM5PU9zUUBVvUMy/GC1ekim"
+    },
+    "2026-12-21": {
+      "x": "NpJL6gmStP0i_uFPM3-39A2VSbBT3NTkdqiNRprHFBk",
+      "y": "SdICpU9x1m4j4bUEK5MRrolMJZQCoa-6syYh4YkhtFE",
+      "iv": "PADo1LCtiBZYr5IA",
+      "ct": "eHdTQmmImgldRcVOzqIvgbUCBHAgu9/DFU01MBwNwLZVGhdFwC9VId+wJZ6lMKvpVpjosvFxlYhr27uaSQ=="
     }
   },
   "bouquets": {
@@ -202,7 +214,9 @@
     "2026-12-13": "Golden Hour",
     "2026-12-15": "Feel Better",
     "2026-12-16": "Galaxy",
-    "2026-12-19": "Back in Bloom"
+    "2026-12-19": "Back in Bloom",
+    "2026-12-20": "Bon Voyage",
+    "2026-12-21": "Grand Canyon"
   },
   "whispers": [
     "I love you",
