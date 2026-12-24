@@ -28,6 +28,8 @@ export const ROSE_COLORS = {
   tulippink:   { petal: "#f27aa2" },
   hydrangeapink:   { petal: "#f4b3cc" },
   peonypink:  { petal: "#f5aec4" },
+  poinsettia:      { petal: "#c40d24" },
+  poinsettiawhite: { petal: "#f6f0e2" },
   peonycoral: { petal: "#f6998a" },
   peonywhite: { petal: "#fbf2ee" },
   peonyblush: { petal: "#f9d3dc" },
@@ -53,6 +55,16 @@ const HYDRANGEA_COLORS = { hydrangeapink: ["#f4b3cc", "#eea0bf", "#f8c8d9", "#e9
 const isHydrangea = (c) => c in HYDRANGEA_COLORS;
 const PEONY_COLORS = { peonypink: "#f5aec4", peonycoral: "#f6998a", peonywhite: "#fbf2ee", peonyblush: "#f9d3dc" };
 const isPeony = (c) => c in PEONY_COLORS;
+// poinsettia (noche buena): layered star of bracts, tiny yellow center, green leaves under
+const POINSETTIA_COLORS = { poinsettia: "#c40d24", poinsettiawhite: "#f6f0e2" };
+const isPoinsettia = (c) => c in POINSETTIA_COLORS;
+const POIN_RINGS = [
+  { n: 7, s: 1.0,  open: 1.38, closed: 0.3, off: 0 },
+  { n: 6, s: 0.74, open: 1.12, closed: 0.2, off: 26 },
+  { n: 5, s: 0.48, open: 0.8,  closed: 0.1, off: 12 },
+];
+const POIN_BRACTS = POIN_RINGS.reduce((a, r) => a + r.n, 0);
+const POIN_CENTER = 7, POIN_LEAVES = 5;
 const PEONY_RINGS = [
   { n: 9,  s: 1.0,  open: 0.95, closed: 0.25, r0: 0.14 },
   { n: 11, s: 0.86, open: 0.6,  closed: 0.12, r0: 0.1 },
@@ -61,7 +73,7 @@ const PEONY_RINGS = [
 ];
 const PEONY_PETALS = PEONY_RINGS.reduce((a, r) => a + r.n, 0);
 const FLORETS = 64;
-const NOT_ROSES = ["sunflower", "gardenia", ...Object.keys(LILY_TINTS), ...Object.keys(TULIP_COLORS), ...Object.keys(HYDRANGEA_COLORS), ...Object.keys(PEONY_COLORS)];
+const NOT_ROSES = ["sunflower", "gardenia", ...Object.keys(POINSETTIA_COLORS), ...Object.keys(LILY_TINTS), ...Object.keys(TULIP_COLORS), ...Object.keys(HYDRANGEA_COLORS), ...Object.keys(PEONY_COLORS)];
 const isRose = (c) => !NOT_ROSES.includes(c);
 const GARDENIA_RINGS = [
   { n: 6, tilt: 1.4,  s: 1.0,  off: 0 },
@@ -411,6 +423,7 @@ const SHARED = {
   tulipPetal: tulipPetalGeometry(),
   floret: floretGeometry(),
   peonyPetal: peonyPetalGeometry(),
+  bract: leafGeometry(0.85, 0.27, 0.07, 0.06),
   drop: new THREE.SphereGeometry(1, 10, 8),
   spark: new THREE.OctahedronGeometry(1, 0),
   glossy: leafGeometry(0.85, 0.3, 0.14, 0.1),
@@ -535,7 +548,7 @@ export class Bouquet3D {
       const ring = Math.sqrt(1 - z * z);
       const phi = startPhi + k * GOLDEN;
       const dir = new THREE.Vector3(ring * Math.cos(phi), z, ring * Math.sin(phi));
-      const pos = center.clone().addScaledVector(dir, R + lerp(-0.12, 0.12, r()) + (vase ? (plan.roseFocus ? (isLilyKind(ro.color) ? -0.05 : 0.1) : isLilyKind(ro.color) || ro.color === "gardenia" ? 0.35 : isTulip(ro.color) ? 0.2 : isHydrangea(ro.color) ? 0.3 : isPeony(ro.color) ? 0.2 : -0.1) : 0));
+      const pos = center.clone().addScaledVector(dir, R + lerp(-0.12, 0.12, r()) + (vase ? (plan.roseFocus ? (isLilyKind(ro.color) ? -0.05 : 0.1) : isLilyKind(ro.color) || ro.color === "gardenia" ? 0.35 : isTulip(ro.color) ? 0.2 : isHydrangea(ro.color) ? 0.3 : isPeony(ro.color) ? 0.2 : isPoinsettia(ro.color) ? 0.25 : -0.1) : 0));
       pos.y = center.y + (pos.y - center.y) * stretchY;
       pos.x += lerp(-0.08, 0.08, r()); pos.z += lerp(-0.08, 0.08, r());
       const axis = pos.clone().sub(conv).normalize().lerp(dir, 0.6).normalize();
@@ -543,7 +556,7 @@ export class Bouquet3D {
         .multiply(new THREE.Quaternion().setFromAxisAngle(up, r() * Math.PI * 2));
       return {
         color: ro.color, pos, axis, q,
-        scale: plan.roseFocus ? lerp(0.47, 0.55, r()) * (isLilyKind(ro.color) ? 1.3 : 1.28) : lerp(0.47, 0.55, r()) * (ro.color === "sunflower" ? 1.3 : isLilyKind(ro.color) ? 1.75 : ro.color === "gardenia" ? 1.95 : isTulip(ro.color) ? 1.3 : isHydrangea(ro.color) ? (vase ? 1.7 : 1.3) : isPeony(ro.color) ? 1.55 : (plan.vase && !plan.roses.some((x) => isLilyKind(x.color)) ? 1.18 : 1)),
+        scale: plan.roseFocus ? lerp(0.47, 0.55, r()) * (isLilyKind(ro.color) ? 1.3 : 1.28) : lerp(0.47, 0.55, r()) * (ro.color === "sunflower" ? 1.3 : isLilyKind(ro.color) ? 1.75 : ro.color === "gardenia" ? 1.95 : isTulip(ro.color) ? 1.3 : isHydrangea(ro.color) ? (vase ? 1.7 : 1.3) : isPeony(ro.color) ? 1.55 : isPoinsettia(ro.color) ? 1.35 : (plan.vase && !plan.roses.some((x) => isLilyKind(x.color)) ? 1.18 : 1)),
         tint: lerp(0, 1, r()),
         phase: r() * Math.PI * 2,
         delay: animate ? 0.25 + k * 0.07 + r() * 0.15 : -10,
@@ -612,6 +625,21 @@ export class Bouquet3D {
     }
 
     /* gardenias (only built when the bouquet has some) */
+    this.poin = null;
+    if (this.roses.some((ro) => isPoinsettia(ro.color))) {
+      const mk = (geo, mat, count) => { const m = new THREE.InstancedMesh(geo, mat, count); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; g.add(m); return m; };
+      const bracts = mk(SHARED.bract, new THREE.MeshPhysicalMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.5, sheen: 0.3, sheenColor: new THREE.Color("#ffffff") }), n * POIN_BRACTS);
+      const center = mk(SHARED.bud, new THREE.MeshStandardMaterial({ roughness: 0.5 }), n * POIN_CENTER);
+      const leaves = mk(SHARED.bract, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.6 }), n * POIN_LEAVES);
+      const jit = Array.from({ length: POIN_BRACTS }, () => ({ a: lerp(-8, 8, r()), t: lerp(-0.08, 0.08, r()), s: lerp(0.92, 1.08, r()) }));
+      this.roses.forEach((ro, k) => {
+        for (let j = 0; j < POIN_BRACTS; j++) bracts.setColorAt(k * POIN_BRACTS + j, tint.set(POINSETTIA_COLORS[ro.color] || "#c40d24").multiplyScalar(j >= POIN_BRACTS - 5 ? 0.9 : lerp(0.95, 1.05, r())));
+        for (let j = 0; j < POIN_CENTER; j++) center.setColorAt(k * POIN_CENTER + j, tint.set(j % 3 ? "#e0c53a" : "#7fa84a"));
+        for (let j = 0; j < POIN_LEAVES; j++) leaves.setColorAt(k * POIN_LEAVES + j, tint.set(j % 2 ? "#2f5a33" : "#3b6b3c"));
+      });
+      this.poin = { bracts, center, leaves, jit };
+    }
+
     this.peony = null;
     if (this.roses.some((ro) => isPeony(ro.color))) {
       const petals = new THREE.InstancedMesh(SHARED.peonyPetal, new THREE.MeshPhysicalMaterial({
@@ -1156,6 +1184,7 @@ export class Bouquet3D {
       if (this.tulip) this.updateTulip(k, isTulip(ro.color) ? head : null, open, pop);
       if (this.hyd) this.updateHydrangea(k, isHydrangea(ro.color) ? head : null, open, pop);
       if (this.peony) this.updatePeony(k, isPeony(ro.color) ? head : null, open, pop);
+      if (this.poin) this.updatePoinsettia(k, isPoinsettia(ro.color) ? head : null, open, pop);
       for (let i = 0; i < PETALS; i++) {
         if (!isRose(ro.color)) { this.petalMeshes[i].setMatrixAt(k, ZERO); continue; }
         const ti = i / (PETALS - 1);
@@ -1173,7 +1202,7 @@ export class Bouquet3D {
         p.multiplyMatrices(ry, rx);
         p.setPosition(0, -0.05, 0);
         m.multiplyMatrices(head, p);
-        this.sepals.setMatrixAt(k * 5 + j, isLily || ro.color === "gardenia" || isTulip(ro.color) || isHydrangea(ro.color) || isPeony(ro.color) ? ZERO : m);
+        this.sepals.setMatrixAt(k * 5 + j, isLily || ro.color === "gardenia" || isTulip(ro.color) || isHydrangea(ro.color) || isPeony(ro.color) || isPoinsettia(ro.color) ? ZERO : m);
       }
     });
     this.petalMeshes.forEach((mesh) => (mesh.instanceMatrix.needsUpdate = true));
@@ -1184,6 +1213,45 @@ export class Bouquet3D {
     if (this.tulip) this.tulip.petals.instanceMatrix.needsUpdate = true;
     if (this.hyd) this.hyd.florets.instanceMatrix.needsUpdate = true;
     if (this.peony) this.peony.petals.instanceMatrix.needsUpdate = true;
+    if (this.poin) ["bracts", "center", "leaves"].forEach((key) => (this.poin[key].instanceMatrix.needsUpdate = true));
+  }
+
+  // a star of red bracts that opens flat, layered smaller toward a little yellow center
+  updatePoinsettia(k, head, open, pop) {
+    const { bracts, center, leaves, jit } = this.poin;
+    if (!head) {
+      for (let j = 0; j < POIN_BRACTS; j++) bracts.setMatrixAt(k * POIN_BRACTS + j, ZERO);
+      for (let j = 0; j < POIN_CENTER; j++) center.setMatrixAt(k * POIN_CENTER + j, ZERO);
+      for (let j = 0; j < POIN_LEAVES; j++) leaves.setMatrixAt(k * POIN_LEAVES + j, ZERO);
+      return;
+    }
+    const m = new THREE.Matrix4(), p = new THREE.Matrix4(), ry = new THREE.Matrix4(), rx = new THREE.Matrix4(), sc = new THREE.Matrix4();
+    let idx = 0;
+    POIN_RINGS.forEach((ring, ri) => {
+      for (let i = 0; i < ring.n; i++, idx++) {
+        const jt = jit[idx];
+        ry.makeRotationY(THREE.MathUtils.degToRad((i * 360) / ring.n + ring.off + jt.a));
+        rx.makeRotationX(lerp(ring.closed, ring.open, open) + jt.t + pop * 0.15);
+        const z = ring.s * jt.s;
+        p.multiplyMatrices(ry, rx).multiply(sc.makeScale(z, z, z));
+        p.setPosition(0, 0.03 * ri, 0);
+        bracts.setMatrixAt(k * POIN_BRACTS + idx, m.multiplyMatrices(head, p));
+      }
+    });
+    const q = new THREE.Quaternion(), v = new THREE.Vector3(), s3 = new THREE.Vector3();
+    for (let j = 0; j < POIN_CENTER; j++) {
+      const a = (j / POIN_CENTER) * Math.PI * 2, rr = j === 0 ? 0 : 0.07;
+      const s = 0.045 * (0.4 + 0.6 * open);
+      p.compose(v.set(Math.cos(a) * rr, 0.1, Math.sin(a) * rr), q, s3.set(s, s, s));
+      center.setMatrixAt(k * POIN_CENTER + j, m.multiplyMatrices(head, p));
+    }
+    for (let j = 0; j < POIN_LEAVES; j++) {
+      ry.makeRotationY((j / POIN_LEAVES) * Math.PI * 2 + 0.3);
+      rx.makeRotationX(1.62);
+      p.multiplyMatrices(ry, rx).multiply(sc.makeScale(1.15, 1.15, 1.15));
+      p.setPosition(0, -0.04, 0);
+      leaves.setMatrixAt(k * POIN_LEAVES + j, m.multiplyMatrices(head, p));
+    }
   }
 
   // layers of ruffled petals: a tight ball that opens into a full, fluffy bloom
@@ -1343,6 +1411,7 @@ export class Bouquet3D {
     if (this.tulip) targets.push(this.tulip.petals);
     if (this.hyd) targets.push(this.hyd.florets);
     if (this.peony) targets.push(this.peony.petals);
+    if (this.poin) targets.push(this.poin.bracts);
     const hit = this.raycaster.intersectObjects(targets, false)[0];
     if (!hit || hit.instanceId == null) { if (this.pick) this.putBack(); return; }
     let id = hit.instanceId;
@@ -1352,6 +1421,7 @@ export class Bouquet3D {
     if (this.tulip && hit.object === this.tulip.petals) id = Math.floor(id / 6);
     if (this.hyd && hit.object === this.hyd.florets) id = Math.floor(id / FLORETS);
     if (this.peony && hit.object === this.peony.petals) id = Math.floor(id / PEONY_PETALS);
+    if (this.poin && hit.object === this.poin.bracts) id = Math.floor(id / POIN_BRACTS);
     this.onInteract?.();
     if (this.pick && this.pick.k === id) { this.putBack(); return; }
     this.pickUp(id);
