@@ -215,6 +215,12 @@
       "y": "CEDRFNECDMBNneV5Sb3dU6k-fM-cqSpL408CehOuToM",
       "iv": "WB4zPi9punhKee+U",
       "ct": "81dsEyeq7kIMbm1eCIhBRChbpnnN5QPvD2ncqdjjYI0kFhhRAbyUo1EFR+81G1S3N8CPxNTz18PfeGBCQg9ki++5KhdMIYaDTEJlKbqe3OHE2ALBy6jTjfFVXGHyrjoOMh9lOUuRSapzaBJNflQCIYxNmGjWsEZpuw=="
+    },
+    "2026-12-28": {
+      "x": "I50RS5iS91KyAoqwgr3S7Vb7tt_1SH-miOkbMXuY1U8",
+      "y": "1seGZdEwAb06pbAL_cNuXo_rJuKL0TjjEtGwdgRJn8I",
+      "iv": "vKixjmG/Kk9pRwj0",
+      "ct": "y+XTpQurGbVENAnxqba83IxFLslzD1GfyJrRkDTP2kZMfxrEPcGQp2kOCA/3LywjKSeMpv9CYm/MVsUez3YslsisSSJP+QhUGtqh1/zPxSTFoszHFlrX"
     }
   },
   "bouquets": {
@@ -248,7 +254,8 @@
     "2026-12-20": "Bon Voyage",
     "2026-12-21": "Grand Canyon",
     "2026-12-22": "Almost Home",
-    "2026-12-24": "Noche Buena"
+    "2026-12-24": "Noche Buena",
+    "2026-12-28": "Sonoran Sunset"
   },
   "whispers": [
     "I love you",

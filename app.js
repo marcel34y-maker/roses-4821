@@ -91,6 +91,7 @@ const SPECIAL_STYLES = [
   { name: "Grand Canyon", mix: { orange: 0.22, burgundy: 0.18, peach: 0.14, yellow: 0.14, tigerlily: 0.16, goldlily: 0.16 }, count: [18, 20], vase: "terracotta", buds: 3, roseFocus: true, celebrate: true },
   { name: "Almost Home", mix: { red: 0.22, pink: 0.22, white: 0.18, peonypink: 0.18, tulipred: 0.2 }, count: [18, 20], vase: "bubble", celebrate: true },
   { name: "Noche Buena", mix: { poinsettia: 0.38, cardinal: 0.24, white: 0.24, peonywhite: 0.14 }, count: [18, 20], vase: "pedestal", celebrate: true },
+  { name: "Sonoran Sunset", mix: { goldlily: 0.1, yellow: 0.1, orange: 0.18, coral: 0.16, peonycoral: 0.14, tulippink: 0.16, tulippurple: 0.16 }, count: [19, 21], vase: "crystal", buds: 2 },
   { name: "Lilies & Roses", mix: { lily: 0.55, pink: 0.22, white: 0.15, red: 0.08 }, count: [14, 16], vase: true, buds: 8 },
 ];
 
